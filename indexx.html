@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Adrian Cordova, desarrollador Java</title>
+<meta name="claude:search" content="CV digital interactivo de un desarrollador Java Full Stack. Incluye una terminal donde se escriben comandos, una animación de migración de tecnologías legacy a modernas, ejemplos de código con pestañas, experiencia filtrable por tecnología y formación. Estilo de entorno de desarrollo con modo oscuro y claro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Diseño: entorno de desarrollo. Nombre gigante, terminal como pieza central, acento ámbar (color Java). */
+:root{--bg:#f3f5f7;--card:#fff;--ink:#10151c;--muted:#586270;--line:#d7dde5;--accent:#c4550a;--on-accent:#fff;--soft:#fdebd9;color-scheme:light;
+--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+--t-bg:#090c10;--t-ink:#d8dee6;--t-dim:#7d8a99;--t-acc:#ffa63a;--t-ok:#5fd38d;--t-line:#222b36;--c-kw:#ff7b8a;--c-str:#8fd18f;--c-type:#7cc7ff;--c-num:#f0c674;--c-com:#6b7785}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1015;--card:#141a22;--ink:#eaeef3;--muted:#93a0b1;--line:#242d39;--accent:#ffa63a;--on-accent:#1a1004;--soft:#2a1d0d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1015;--card:#141a22;--ink:#eaeef3;--muted:#93a0b1;--line:#242d39;--accent:#ffa63a;--on-accent:#1a1004;--soft:#2a1d0d;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{if(!localStorage.getItem('cv-theme'))document.documentElement.setAttribute('data-theme','dark');else document.documentElement.setAttribute('data-theme',localStorage.getItem('cv-theme'))}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;inset:0 0 auto 0;height:3px;z-index:30}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font:700 16px var(--mono);text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--accent)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.links a{font:500 13px var(--mono);text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.links a:hover{color:var(--ink)}
+.links a.on{background:var(--ink);color:var(--bg)}
+.theme{border:1px solid var(--line);background:var(--card);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.theme:hover{border-color:var(--accent)}
+@media (max-width:760px){.links{display:none}.theme{margin-left:auto}}
+</style>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio">&lt;CA<b>/</b>&gt;</a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#inicio" class="on">Inicio</a><a href="#migracion">Migración</a><a href="#codigo">Código</a><a href="#experiencia">Experiencia</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a>
+    </nav>
+    <button class="theme" id="theme" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<style>
+#inicio{padding:48px 0 16px}
+.status{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--mono);border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:50%;background:#19b36b;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #19b36b88}70%{box-shadow:0 0 0 9px #19b36b00}100%{box-shadow:0 0 0 0 #19b36b00}}
+.name{font-size:clamp(3rem,10.4vw,8.4rem);line-height:.92;font-weight:800;letter-spacing:-.045em;margin:22px 0 14px}
+.name span{display:block}.name .l2{color:var(--accent)}
+.role{font:500 clamp(1rem,2vw,1.25rem)/1.3 var(--mono);color:var(--muted);margin:0 0 36px}
+.role b{color:var(--ink);font-weight:500}
+.hero{display:grid;grid-template-columns:1fr 1.35fr;gap:32px;align-items:start}
+.pitch{margin:0 0 24px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;font-weight:600;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.facts{display:grid;gap:10px;font:400 14px var(--mono);color:var(--muted);margin:0;padding:0;list-style:none}
+.facts b{color:var(--ink);font-weight:500}
+.term{background:var(--t-bg);color:var(--t-ink);border-radius:16px;border:1px solid var(--t-line);overflow:hidden;font:400 14px/1.65 var(--mono);box-shadow:0 24px 60px -24px #000a}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--t-line);color:var(--t-dim);font-size:12.5px}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#2c3745}
+.tbar i:nth-child(1){background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{margin-left:8px}
+.tout{padding:16px;height:360px;overflow-y:auto;overflow-wrap:anywhere}
+.tout .ln{margin:0 0 10px}
+.tout .cmd{color:var(--t-ok)}.tout .cmd b{color:var(--t-acc);font-weight:500}
+.tout .dim{color:var(--t-dim)}.tout .k{color:var(--t-acc)}.tout .ok{color:var(--t-ok)}
+.tout a{color:var(--t-acc)}
+.tin{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--t-line)}
+.tin label{color:var(--t-ok);white-space:nowrap}
+.tin input{flex:1;min-width:0;background:transparent;border:0;color:var(--t-ink);font:inherit;outline:0;caret-color:var(--t-acc)}
+.tin:focus-within{background:#0d1218}
+.tcmds{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+.tcmds button{background:transparent;border:1px solid var(--t-line);color:var(--t-dim);border-radius:8px;padding:5px 11px;font:inherit;font-size:12.5px;transition:all .15s}
+.tcmds button:hover{border-color:var(--t-acc);color:var(--t-acc)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.tout{height:320px}}
+</style>
+<main>
+<section id="inicio" class="wrap">
+  <span class="status"><i class="dot"></i>Abierto a trabajo remoto</span>
+  <h1 class="name"><span>Carlos Adrian</span><span class="l2">Cordova.</span></h1>
+  <p class="role"><b>Desarrollador Java Full Stack</b> · Banca · Sistemas web complejos</p>
+  <div class="hero">
+    <div>
+      <p class="pitch">Modernizo sistemas legacy con Spring Boot, Angular y prácticas de CI/CD. He trabajado en banca en línea y en una afore, y me adapto bien al trabajo remoto con autonomía y enfoque en entregar.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contacto">Contactar
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#migracion">Ver demo de migración</a>
+      </div>
+      <ul class="facts">
+        <li><b>3+ años</b> desarrollando en producción</li>
+        <li><b>Java 8 → 21</b> · <b>SVN → GitLab</b> · <b>ColdFusion → Angular</b></li>
+        <li><b>Inglés B1</b> · Español nativo</li>
+      </ul>
+    </div>
+    <div class="term" role="region" aria-label="Terminal interactiva">
+      <div class="tbar"><i></i><i></i><i></i><span>carlos@cv: ~ (escribe help)</span></div>
+      <div class="tout" id="tout" aria-live="polite">
+        <p class="ln cmd">$ <b>whoami</b></p>
+        <p class="ln">Carlos Adrian Cordova Caballero<br><span class="dim">Desarrollador Java Full Stack · Kapital Bank</span></p>
+        <p class="ln cmd">$ <b>stack --principal</b></p>
+        <p class="ln"><span class="k">Java</span> · <span class="k">Spring Boot</span> · <span class="k">Angular</span> · <span class="k">TypeScript</span> · <span class="k">MySQL</span> · <span class="k">GitLab CI/CD</span> · <span class="k">JUnit</span></p>
+        <p class="ln dim">Toca un comando de abajo o escríbelo. Prueba <span class="k">help</span>.</p>
+      </div>
+      <form class="tin" id="tform" autocomplete="off"><label for="tcmd">$</label><input id="tcmd" type="text" spellcheck="false" autocapitalize="off" placeholder="escribe un comando"></form>
+      <div class="tcmds" id="tcmds"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#migracion{padding:96px 0 24px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.035em;font-weight:800;line-height:1}
+.sec-h p{margin:0;color:var(--muted);font:400 13px var(--mono)}
+.mig{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.mig-top{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;margin-bottom:20px}
+.meter{flex:1;min-width:200px;max-width:420px}
+.meter small{font:500 12px var(--mono);color:var(--muted);display:flex;justify-content:space-between;margin-bottom:6px}
+.meter div{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:var(--accent);transition:width .5s}
+.play{border:0;background:var(--accent);color:var(--on-accent);padding:11px 18px;border-radius:10px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.play:disabled{opacity:.6;cursor:progress}
+.mrow{display:grid;grid-template-columns:150px 1fr 28px 1fr 120px;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.mrow:first-of-type{border-top:0}
+.mrow .lab{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.pill{font:500 14px var(--mono);padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);text-align:center;transition:all .4s}
+.old{color:var(--ink)}
+.arrow{color:var(--muted);text-align:center;transition:transform .4s,color .4s}
+.new{color:var(--muted);border-style:dashed}
+.rol{font:500 11px var(--mono);text-align:center;border-radius:6px;padding:4px 8px;background:var(--soft);color:var(--accent)}
+.mrow.flip .old{opacity:.4;text-decoration:line-through;background:transparent}
+.mrow.flip .new{background:var(--accent);border:1.5px solid var(--accent);color:var(--on-accent);font-weight:700}
+.mrow.flip .arrow{color:var(--accent);transform:translateX(3px)}
+.mrow:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{margin:14px 0 0;color:var(--muted);font:400 13px var(--mono)}
+@media (max-width:820px){.mrow{grid-template-columns:1fr 24px 1fr;gap:8px}.mrow .lab{grid-column:1/-1}.mrow .rol{grid-column:1/-1;justify-self:start}}
+</style>
+<section id="migracion" class="wrap">
+  <div class="sec-h"><h2>Migración en vivo</h2><p>Lo que cambié en la banca en línea</p></div>
+  <div class="mig">
+    <div class="mig-top">
+      <div class="meter"><small><span>Estado de la migración</span><span id="mcount">6/6</span></small><div><i id="mbar"></i></div></div>
+      <button class="play" id="play" type="button">▶ Reproducir migración</button>
+    </div>
+    <div id="mrows">
+      <div class="mrow flip" tabindex="0" role="button" aria-pressed="true"><span class="lab">Frontend</span><span class="pill old">ColdFusion</span><span class="arrow">→</span><span class="pill new">Angular</span><span class="rol">Lideré</span></div>
+      <div class="mrow flip" tabindex="0" role="button" aria-pressed="true"><span class="lab">Lógica de negocio</span><span class="pill old">Sistema legacy</span><span class="arrow">→</span><span class="pill new">Servicios REST</span><span class="rol">Migré</span></div>
+      <div class="mrow flip" tabindex="0" role="button" aria-pressed="true"><span class="lab">Versionado</span><span class="pill old">SVN</span><span class="arrow">→</span><span class="pill new">GitLab + CI/CD</span><span class="rol">Lideré</span></div>
+      <div class="mrow flip" tabindex="0" role="button" aria-pressed="true"><span class="lab">Calidad</span><span class="pill old">Sin pruebas unitarias</span><span class="arrow">→</span><span class="pill new">JUnit en el equipo</span><span class="rol">Pionero</span></div>
+      <div class="mrow flip" tabindex="0" role="button" aria-pressed="true"><span class="lab">Runtime</span><span class="pill old">Java 8</span><span class="arrow">→</span><span class="pill new">Java 21</span><span class="rol">Planeación</span></div>
+      <div class="mrow flip" tabindex="0" role="button" aria-pressed="true"><span class="lab">Base de datos</span><span class="pill old">Sybase</span><span class="arrow">→</span><span class="pill new">MySQL</span><span class="rol">Planeación</span></div>
+    </div>
+    <p class="hint">Toca una fila para alternar el antes y el después. La etiqueta indica mi papel en cada cambio.</p>
+  </div>
+</section>
+
+<style>
+#codigo{padding:96px 0 24px}
+.ide{background:var(--t-bg);border:1px solid var(--t-line);border-radius:16px;overflow:hidden;color:var(--t-ink);font:400 14px/1.7 var(--mono)}
+.tabs{display:flex;align-items:center;border-bottom:1px solid var(--t-line);overflow-x:auto}
+.tab{background:transparent;border:0;border-right:1px solid var(--t-line);color:var(--t-dim);padding:12px 18px;font:500 13px var(--mono);white-space:nowrap;border-bottom:2px solid transparent}
+.tab:hover{color:var(--t-ink)}
+.tab[aria-selected="true"]{color:var(--t-acc);border-bottom-color:var(--t-acc);background:#0d1218}
+.cpy{margin-left:auto;background:transparent;border:1px solid var(--t-line);color:var(--t-dim);border-radius:8px;padding:5px 12px;margin-right:12px;font:inherit;font-size:12.5px;flex:none}
+.cpy:hover{color:var(--t-acc);border-color:var(--t-acc)}
+.ide pre{margin:0;padding:20px;overflow-x:auto;tab-size:4}
+.ide code{font:inherit;display:block}
+.ide .kw{color:var(--c-kw)}.ide .st{color:var(--c-str)}.ide .an{color:var(--t-acc)}.ide .ty{color:var(--c-type)}.ide .nu{color:var(--c-num)}.ide .co{color:var(--c-com);font-style:italic}
+.note{margin:14px 0 0;color:var(--muted);font:400 13px var(--mono)}
+</style>
+<section id="codigo" class="wrap">
+  <div class="sec-h"><h2>Así escribo</h2><p>Estilo de código en las tres capas</p></div>
+  <div class="ide">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <pre><code id="code"></code></pre>
+  </div>
+  <p class="note">Ejemplos ilustrativos de mi estilo. No pertenecen a ningún proyecto de empleador.</p>
+</section>
+
+<style>
+#experiencia{padding:96px 0 24px}
+.filter{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:28px}
+.filter h3{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.filter h3 button{border:0;background:none;color:var(--accent);font:inherit;text-transform:none;letter-spacing:0;text-decoration:underline;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 15px;font-size:15px;font-weight:500;transition:all .15s}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tl{list-style:none;margin:0;padding:0 0 0 28px;position:relative;display:grid;gap:18px}
+.tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;transition:opacity .25s,border-color .25s}
+.job::before{content:"";position:absolute;left:-28px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--muted);transition:all .25s}
+.job.match{border-color:var(--accent)}
+.job.match::before{border-color:var(--accent);background:var(--accent)}
+.job.dim{opacity:.38}
+.job-btn{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:22px 24px;cursor:pointer;border-radius:18px}
+.job-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.when{font:500 12px var(--mono);color:var(--accent);grid-column:1/-1;text-transform:uppercase;letter-spacing:.06em}
+.job h3{font-size:1.45rem;letter-spacing:-.02em;font-weight:700}
+.job .co{color:var(--muted);font-weight:500}
+.plus{grid-row:2/4;grid-column:2;align-self:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:transform .25s,background .2s}
+.job-btn[aria-expanded="true"] .plus{transform:rotate(45deg);background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.job-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.job-btn[aria-expanded="true"]+.job-body{grid-template-rows:1fr}
+.job-body>div{overflow:hidden}
+.job-body ul{margin:0;padding:0 24px 8px 44px;display:grid;gap:10px}
+.job-body li::marker{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:12px 24px 22px}
+.tags span{font:500 12px var(--mono);background:var(--soft);color:var(--accent);padding:4px 10px;border-radius:6px}
+.tags span.hit{background:var(--accent);color:var(--on-accent)}
+</style>
+<section id="experiencia" class="wrap">
+  <div class="sec-h"><h2>Experiencia</h2><p>Filtra por tecnología y ve dónde la usé</p></div>
+  <div class="filter">
+    <h3><span>Filtrar por tecnología</span><button type="button" id="clear" hidden>Quitar filtros</button></h3>
+    <div class="chips" id="chips"></div>
+  </div>
+  <ol class="tl">
+    <li class="job" data-skills="java spring rest angular db test git legacy ia">
+      <button class="job-btn" type="button" aria-expanded="true">
+        <span class="when">Sep 2024 — Actualidad</span>
+        <span><h3>Desarrollador Java Full Stack</h3><span class="co">Kapital Bank (antes Intercam Banco)</span></span>
+        <span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="job-body"><div>
+        <ul>
+          <li>Migré la lógica de negocio a servicios RESTful y lideré el reemplazo del frontend de ColdFusion por Angular en la banca en línea.</li>
+          <li>Participé en la planificación de la migración de Java 8 a Java 21 y de Sybase a MySQL.</li>
+          <li>Lideré la migración de repositorios de SVN a GitLab y la adopción de CI/CD. Fui pionero en pruebas unitarias dentro del equipo.</li>
+          <li>Participo en la migración de clientes entre cores bancarios, cuidando la continuidad operativa y la gestión de accesos.</li>
+          <li>Colaboré en la reingeniería y refactorización orientada a objetos del sistema de banca en línea.</li>
+          <li>Participé en el rediseño del sitio institucional durante el rebranding por la adquisición de Kapital Bank (colores, textos y componentes de interfaz).</li>
+          <li>Integro IA (Claude) al desarrollo para ganar eficiencia y automatización.</li>
+          <li>Capacité y acompañé a colaboradores en transición de proyecto.</li>
+        </ul>
+        <div class="tags"><span data-k="java">Java</span><span data-k="spring">Spring Boot</span><span data-k="angular">Angular</span><span data-k="rest">REST</span><span data-k="db legacy">Sybase</span><span data-k="db">MySQL</span><span data-k="legacy">ColdFusion</span><span data-k="git">GitLab CI/CD</span><span data-k="test">JUnit</span><span data-k="ia">IA</span></div>
+      </div></div>
+    </li>
+    <li class="job" data-skills="java rest db test">
+      <button class="job-btn" type="button" aria-expanded="false">
+        <span class="when">May 2024 — Sep 2024</span>
+        <span><h3>Desarrollador Java Full Stack</h3><span class="co">Freelance</span></span>
+        <span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="job-body"><div>
+        <ul>
+          <li>Levanté requerimientos directamente con clientes en proyectos independientes.</li>
+          <li>Diseñé e implementé bases de datos relacionales.</li>
+          <li>Creé y consumí servicios REST, con pruebas unitarias.</li>
+        </ul>
+        <div class="tags"><span data-k="java">Java</span><span data-k="rest">REST</span><span data-k="db">Bases de datos relacionales</span><span data-k="test">Pruebas unitarias</span></div>
+      </div></div>
+    </li>
+    <li class="job" data-skills="java rest db test">
+      <button class="job-btn" type="button" aria-expanded="false">
+        <span class="when">Jun 2023 — May 2024</span>
+        <span><h3>Desarrollador Java Full Stack</h3><span class="co">IDS Comercial · Proyecto afore Coppel (cliente Procesar)</span></span>
+        <span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="job-body"><div>
+        <ul>
+          <li>Desarrollé con historias de usuario: creación y consumo de servicios REST, persistencia de datos, optimización de código y pruebas unitarias.</li>
+          <li>Estabilicé código, atendí incidencias reportadas por usuarios e implementé hilos de ejecución.</li>
+          <li>Di mantenimiento a los módulos del sitio de previsión social y reporté avances al cliente.</li>
+        </ul>
+        <div class="tags"><span data-k="java">Java</span><span data-k="rest">REST</span><span data-k="db">Persistencia de datos</span><span data-k="java">Hilos</span><span data-k="test">Pruebas unitarias</span></div>
+      </div></div>
+    </li>
+  </ol>
+</section>
+
+<style>
+#formacion{padding:96px 0 24px}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-bottom:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.box h3{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:16px}
+.item b{display:block;font-family:var(--display);font-size:1.15rem;letter-spacing:-.01em}
+.item span{color:var(--muted);font-size:15px}
+.lang{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.lang:first-of-type{border-top:0;padding-top:0}
+.pips{display:flex;gap:5px}.pips i{width:22px;height:8px;border-radius:4px;background:var(--line)}.pips i.f{background:var(--accent)}
+.stk{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stk h4{margin:0 0 10px;font:500 13px var(--mono);color:var(--accent)}
+.stk ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.stk li{font:400 13px var(--mono);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.stk{grid-template-columns:1fr 1fr}}
+</style>
+<section id="formacion" class="wrap">
+  <div class="sec-h"><h2>Formación y stack</h2><p>Estudios, idiomas y herramientas</p></div>
+  <div class="cols">
+    <div class="box">
+      <h3>Educación</h3>
+      <div class="item"><b>Ingeniería en Sistemas Computacionales</b><span>Tecnológico de Estudios Superiores de Chimalhuacán · 2018 — 2023 · Emisión de título pendiente</span></div>
+    </div>
+    <div class="box">
+      <h3>Idiomas</h3>
+      <div class="lang"><b>Español</b><div class="pips" role="img" aria-label="Nativo"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
+      <div class="lang"><b>Inglés · B1</b><div class="pips" role="img" aria-label="B1, 3 de 5"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></div>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Stack técnico</h3>
+    <div class="stk">
+      <div><h4>Backend</h4><ul><li>Java</li><li>Spring Boot</li><li>Spring Batch</li><li>Spring JPA</li><li>Hibernate</li><li>REST</li><li>JUnit</li></ul></div>
+      <div><h4>Frontend</h4><ul><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>jQuery</li><li>ColdFusion</li></ul></div>
+      <div><h4>Datos</h4><ul><li>MySQL</li><li>PostgreSQL</li><li>SQL Server</li><li>Oracle</li><li>PL/SQL</li><li>Sybase</li><li>SQL Developer</li></ul></div>
+      <div><h4>Herramientas</h4><ul><li>Git</li><li>GitLab</li><li>SVN</li><li>CI/CD</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contacto{padding:96px 0 72px}
+.big{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(28px,6vw,64px);display:grid;gap:28px}
+.big h2{font-size:clamp(2.4rem,7vw,5.4rem);letter-spacing:-.045em;line-height:.95;font-weight:800}
+.big h2 em{font-style:normal;color:var(--accent)}
+.big p{margin:0;max-width:52ch;opacity:.75}
+.rows{display:grid;gap:10px;max-width:560px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:14px;padding:12px 16px}
+.row small{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;opacity:.6}
+.row .v{font-weight:500;overflow-wrap:anywhere}
+.row button{border:1.5px solid var(--bg);background:transparent;color:var(--bg);border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.row button:hover{background:var(--bg);color:var(--ink)}
+footer{padding:0 0 40px;color:var(--muted);font:400 13px var(--mono)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:all .25s;z-index:40}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<section id="contacto" class="wrap">
+  <div class="big">
+    <h2>Construyamos <em>algo sólido.</em></h2>
+    <p>Si buscas un desarrollador Java que modernice sistemas sin romper la operación, escríbeme.</p>
+    <div class="rows">
+      <div class="row"><div><small>Correo</small><span class="v">adrian.caballero9910@gmail.com</span></div><button type="button" data-copy="adrian.caballero9910@gmail.com">Copiar</button></div>
+      <div class="row"><div><small>Teléfono</small><span class="v">56 1293 5098</span></div><button type="button" data-copy="5612935098">Copiar</button></div>
+      <div class="row"><div><small>Ubicación</small><span class="v">Estado de México · Remoto</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap">© 2026 Carlos Adrian Cordova Caballero · Hecho a mano con HTML, CSS y JS</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function $(id){return document.getElementById(id)}
+  /* Tema */
+  $('theme').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')!=='light',next=dark?'light':'dark';
+    root.setAttribute('data-theme',next);try{localStorage.setItem('cv-theme',next)}catch(e){}
+  });
+  /* Aviso y copiar */
+  var toast=$('toast'),tt;
+  function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1800)}
+  function copy(text,ok){try{navigator.clipboard.writeText(text).then(function(){say(ok)},function(){say('No pude copiar. Selecciona el texto a mano.')})}catch(e){say('No pude copiar. Selecciona el texto a mano.')}}
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.copy,'Copiado')})});
+
+  /* Terminal */
+  var tout=$('tout'),tin=$('tcmd'),hist=[],hi=0;
+  var L=function(h){return '<p class="ln">'+h+'</p>'};
+  var cmds={
+    help:function(){return L('<span class="k">whoami</span>      quién soy<br><span class="k">skills</span>      stack por categoría<br><span class="k">experience</span>  recorrido profesional<br><span class="k">migrate</span>     lo que modernicé (lleva al demo)<br><span class="k">contact</span>     cómo escribirme<br><span class="k">theme</span>       cambia claro/oscuro<br><span class="k">clear</span>       limpia la pantalla')},
+    whoami:function(){return L('Carlos Adrian Cordova Caballero<br><span class="dim">Desarrollador Java Full Stack con experiencia en proyectos bancarios y sistemas web complejos. Me gusta crear soluciones escalables y modernizar tecnología legacy.</span>')},
+    skills:function(){return L('<span class="k">backend</span>    Java, Spring Boot, Spring Batch, Spring JPA, Hibernate, REST, JUnit<br><span class="k">frontend</span>   Angular, TypeScript, JavaScript, HTML, CSS, Bootstrap, jQuery<br><span class="k">datos</span>      MySQL, PostgreSQL, SQL Server, Oracle, PL/SQL, Sybase<br><span class="k">tools</span>      Git, GitLab, SVN, CI/CD')},
+    experience:function(){return L('<span class="ok">2024-09 → hoy</span>   Kapital Bank · Java Full Stack<br><span class="ok">2024-05 → 2024-09</span> Freelance · Java Full Stack<br><span class="ok">2023-06 → 2024-05</span> IDS Comercial · Afore Coppel<br><span class="dim">Detalle en la sección Experiencia.</span>')},
+    migrate:function(){setTimeout(function(){$('migracion').scrollIntoView({behavior:'smooth'})},350);return L('ColdFusion → Angular<br>SVN → GitLab + CI/CD<br>Java 8 → 21 y Sybase → MySQL <span class="dim">(planeación)</span><br><span class="dim">Te llevo al demo…</span>')},
+    contact:function(){return L('<span class="k">correo</span>  adrian.caballero9910@gmail.com<br><span class="k">tel</span>     56 1293 5098<br><span class="k">ubic</span>    Estado de México · Remoto')},
+    theme:function(){$('theme').click();return L('<span class="dim">Tema cambiado.</span>')},
+    'sudo hire-me':function(){return L('<span class="ok">Permiso concedido.</span> Escríbeme a adrian.caballero9910@gmail.com y agendamos.')}
+  };
+  function run(raw){
+    var c=raw.trim().toLowerCase().replace(/\s+/g,' ');if(!c)return;
+    hist.push(c);hi=hist.length;
+    if(c==='clear'){tout.innerHTML='';return}
+    var echo=document.createElement('p');echo.className='ln cmd';echo.textContent='$ '+c;tout.appendChild(echo);
+    var out=cmds[c]?cmds[c]():L('comando no encontrado: <span class="k"></span><br><span class="dim">Escribe help para ver la lista.</span>');
+    var d=document.createElement('div');d.innerHTML=out;
+    if(!cmds[c])d.querySelector('.k').textContent=c;
+    while(d.firstChild)tout.appendChild(d.firstChild);
+    tout.scrollTop=tout.scrollHeight;
+  }
+  $('tform').addEventListener('submit',function(e){e.preventDefault();run(tin.value);tin.value=''});
+  tin.addEventListener('keydown',function(e){
+    if(e.key==='ArrowUp'&&hist.length){e.preventDefault();hi=Math.max(0,hi-1);tin.value=hist[hi]||''}
+    if(e.key==='ArrowDown'&&hist.length){e.preventDefault();hi=Math.min(hist.length,hi+1);tin.value=hist[hi]||''}
+  });
+  ['help','skills','experience','migrate','contact','sudo hire-me','clear'].forEach(function(c){
+    var b=document.createElement('button');b.type='button';b.textContent=c;
+    b.addEventListener('click',function(){run(c)});$('tcmds').appendChild(b);
+  });
+
+  /* Migración */
+  var rows=[].slice.call(document.querySelectorAll('.mrow')),play=$('play'),busy=false;
+  function meter(){var n=rows.filter(function(r){return r.classList.contains('flip')}).length;$('mcount').textContent=n+'/'+rows.length;$('mbar').style.width=(n/rows.length*100)+'%'}
+  function setRow(r,on){r.classList.toggle('flip',on);r.setAttribute('aria-pressed',on)}
+  rows.forEach(function(r){
+    function t(){if(busy)return;setRow(r,!r.classList.contains('flip'));meter()}
+    r.addEventListener('click',t);r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+  });
+  play.addEventListener('click',function(){
+    if(busy)return;busy=true;play.disabled=true;play.textContent='Migrando…';
+    rows.forEach(function(r){setRow(r,false)});meter();
+    rows.forEach(function(r,i){setTimeout(function(){setRow(r,true);meter();if(i===rows.length-1){busy=false;play.disabled=false;play.textContent='▶ Reproducir de nuevo'}},500*(i+1))});
+  });
+
+  /* Código */
+  var files={
+   'CuentaController.java':'@RestController\n@RequestMapping("/api/v1/cuentas")\n@RequiredArgsConstructor\npublic class CuentaController {\n\n    private final CuentaService service;\n\n    @GetMapping("/{id}")\n    public ResponseEntity<CuentaDto> obtener(@PathVariable Long id) {\n        return ResponseEntity.ok(service.buscarPorId(id));\n    }\n\n    @PostMapping\n    public ResponseEntity<CuentaDto> crear(@Valid @RequestBody CuentaRequest req) {\n        var creada = service.crear(req);\n        return ResponseEntity.status(HttpStatus.CREATED).body(creada);\n    }\n}',
+   'CuentaService.java':'@Service\n@Transactional(readOnly = true)\n@RequiredArgsConstructor\npublic class CuentaService {\n\n    private final CuentaRepository repo;\n    private final CuentaMapper mapper;\n\n    public CuentaDto buscarPorId(Long id) {\n        // Falla rápido con un error de dominio, no con un null\n        return repo.findById(id)\n                .map(mapper::toDto)\n                .orElseThrow(() -> new NotFoundException("Cuenta " + id));\n    }\n}',
+   'CuentaServiceTest.java':'@ExtendWith(MockitoExtension.class)\nclass CuentaServiceTest {\n\n    @Mock CuentaRepository repo;\n    @Mock CuentaMapper mapper;\n    @InjectMocks CuentaService service;\n\n    @Test\n    void lanzaExcepcionSiLaCuentaNoExiste() {\n        when(repo.findById(99L)).thenReturn(Optional.empty());\n\n        assertThrows(NotFoundException.class, () -> service.buscarPorId(99L));\n    }\n}',
+   'cuenta.service.ts':'@Injectable({ providedIn: \'root\' })\nexport class CuentaService {\n  private http = inject(HttpClient);\n\n  obtener(id: number): Observable<Cuenta> {\n    // Consume el servicio REST que reemplazó la lógica en ColdFusion\n    return this.http.get<Cuenta>(`/api/v1/cuentas/${id}`);\n  }\n}'
+  };
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function hl(code){return esc(code).replace(/(\/\/[^\n]*)|(&quot;|"[^"\n]*"|'[^'\n]*'|`[^`]*`)|(@\w+)|\b(public|private|protected|class|return|new|var|void|final|export|inject|extends|implements|import|const|let|if|else|throw|static|interface)\b|\b(\d+L?)\b|\b([A-Z][A-Za-z0-9]*)\b/g,function(m,c,s,a,k,n,t){
+    if(c)return '<span class="co">'+c+'</span>';if(s)return '<span class="st">'+s+'</span>';if(a)return '<span class="an">'+a+'</span>';
+    if(k)return '<span class="kw">'+k+'</span>';if(n)return '<span class="nu">'+n+'</span>';if(t)return '<span class="ty">'+t+'</span>';return m})}
+  var tabs=$('tabs'),cur='CuentaController.java';
+  Object.keys(files).forEach(function(f){
+    var b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.textContent=f;b.dataset.f=f;
+    b.addEventListener('click',function(){cur=f;show()});tabs.appendChild(b);
+  });
+  var cp=document.createElement('button');cp.type='button';cp.className='cpy';cp.textContent='Copiar';cp.addEventListener('click',function(){copy(files[cur],'Código copiado')});tabs.appendChild(cp);
+  function show(){tabs.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.f===cur)});$('code').innerHTML=hl(files[cur])}
+  show();
+
+  /* Filtro de experiencia */
+  var skills={java:'Java',spring:'Spring Boot',rest:'REST',angular:'Angular',db:'Bases de datos',test:'Pruebas (JUnit)',git:'Git y CI/CD',legacy:'Legacy',ia:'IA en desarrollo'};
+  var active=new Set(),chips=$('chips'),clear=$('clear');
+  Object.keys(skills).forEach(function(k){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=skills[k];b.dataset.k=k;b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){active.has(k)?active.delete(k):active.add(k);render()});chips.appendChild(b);
+  });
+  clear.addEventListener('click',function(){active.clear();render()});
+  function has(list){return list.split(' ').some(function(x){return active.has(x)})}
+  function render(){
+    chips.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',active.has(c.dataset.k))});
+    clear.hidden=!active.size;
+    document.querySelectorAll('.job').forEach(function(el){
+      var hit=has(el.dataset.skills);
+      el.classList.toggle('match',active.size>0&&hit);el.classList.toggle('dim',active.size>0&&!hit);
+      el.querySelectorAll('.tags span').forEach(function(tg){tg.classList.toggle('hit',active.size>0&&has(tg.dataset.k))});
+    });
+  }
+  document.querySelectorAll('.job-btn').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')})});
+
+  /* Progreso y navegación activa */
+  var prog=$('prog');
+  function onScroll(){var h=root.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%'}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var links=[].slice.call(document.querySelectorAll('.links a'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});
+  links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+})();
+</script>
+</body>
+</html>
